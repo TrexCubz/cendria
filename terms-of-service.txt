@@ -1,0 +1,26 @@
+CENDRIA — TERMS OF SERVICE
+Version 1.0 · Last updated November 23, 2026
+
+OWNERSHIP AND DEVELOPER ROLES
+Cendria is founded by Joseph Easthope, operating under the platform username noscopejoe.
+
+noscopejoe — Founder
+TrexCubz — Co-Developer
+
+Joseph Easthope remains Founder and retains ownership. The Co-Developer has authorised permissions to develop and maintain Cendria. Both appointed developers should have developer-level access to settings, AI monitoring, Discord integration settings, system logs, research, API monitoring, feedback and development features. Role assignment must use verified account IDs and server-side authorization, never a username or display name alone.
+
+1. Acceptance. You must accept the current terms to access Cendria. Material policy changes require renewed acceptance.
+2. Account responsibilities. Provide accurate account information and keep your credentials secure. Do not share access tokens or passwords.
+3. Acceptable use. Use Cendria lawfully. Do not attempt unauthorised access, disrupt the service, misuse user data, or facilitate fraud or market manipulation.
+4. Financial information. Cendria provides educational information, research and calculations, not personalised financial, legal, investment or tax advice. Verify information and sources independently.
+5. AI content. AI-generated content may be incomplete, inaccurate or outdated. It is not guaranteed financial advice or a guaranteed outcome.
+6. Investment risk. Investments can lose value. Past performance does not guarantee future results. Projections are estimates, not promises. You are responsible for your decisions.
+7. Privacy. Account data is stored by the configured service provider. Do not submit passwords, brokerage credentials or payment card data to AI. Read the applicable privacy notice before production use.
+8. Discord and third parties. Discord is an independent service governed by its own terms. Official Cendria server: https://discord.gg/abFSgGwrT.
+9. Intellectual property. Cendria software and original materials are protected by applicable intellectual-property laws. Third-party marks belong to their owners.
+10. Availability. The service is provided as available; no uninterrupted availability or market-data freshness is promised.
+11. Suspension. Access may be suspended to address misuse, legal obligations or security risks. Account deletion requests are handled by the service operator.
+12. Changes. Updated terms are versioned. Material changes require renewed acceptance.
+13. Contact. Use the official Cendria Discord community for support: https://discord.gg/abFSgGwrT.
+
+This draft requires review by qualified legal counsel before production use and is not represented as legally compliant.

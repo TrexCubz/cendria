@@ -1,0 +1,22 @@
+{
+  "name": "cendria-financial-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cendria financial research and planning platform",
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "nodemailer": "^10.6.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:local": "node start-local.js",
+    "dev": "node --watch server.js",
+    "discord": "node start-local.js",
+    "discord:only": "node discord-bot.js",
+    "discord:register": "node discord-bot.js --register-only",
+    "test": "node --test"
+  }
+}

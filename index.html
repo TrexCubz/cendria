@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Cendria — financial research, planning tools, and thoughtful investing.">
+  <title>Cendria — Invest. Research. Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="cendria.css" rel="stylesheet">
+  <link href="cendria-platform.css" rel="stylesheet">
+  <script src="cendria.js" defer></script>
+</head>
+<body>
+  <main id="boot-fallback" style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#090b12;color:#f1f2f7;font:14px 'DM Sans',sans-serif;text-align:center">
+    <section style="max-width:420px;padding:32px;border:1px solid #343043;border-radius:13px;background:#10121b">
+      <strong style="font-size:20px;letter-spacing:.16em">CENDRIA</strong>
+      <p>Loading your financial workspace…</p>
+      <noscript><p>Enable JavaScript in your browser to use Cendria.</p></noscript>
+    </section>
+  </main>
+  <div class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="PingBoost home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17.4 2.8 7.1 17h7.2l-1.6 12.2L24.9 14h-7.3l-.2-11.2Z" fill="currentColor"/></svg></span>
+        <span>ping<span class="brand-light">boost</span><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">◫</span>Dashboard</a>
+        <a class="nav-link" href="#routes"><span class="nav-icon">⌁</span>Route analysis</a>
+        <a class="nav-link" href="#library"><span class="nav-icon">▦</span>Game library</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-pulse"></span><span><b>Probe service ready</b><small id="sidebar-status-text">Waiting for first measurement</small></span></div>
+        <div class="sidebar-foot">PINGBOOST <span>v1.0</span><br><span class="privacy-note">Measurements run in your browser. No VPN or route changes.</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Dashboard</b></div>
+        <div class="topbar-right"><span class="online-badge"><i></i><span id="connection-label">CHECKING CONNECTION</span></span><span class="avatar">P</span></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR NETWORK, IN FOCUS</p><h1>Good session, <span class="heading-accent">player.</span></h1><p class="page-subtitle">See what your connection is doing before the match begins.</p></div>
+        <div class="heading-time"><span class="live-dot"></span><span id="last-updated">No measurements yet</span></div>
+      </section>
+
+      <section class="session-panel" aria-labelledby="session-title">
+        <div class="session-copy"><div class="session-kicker"><span class="session-spark">✦</span> ONE-CLICK CONNECTION CHECK</div><h2 id="session-title">Know your connection.<br><span>Play with confidence.</span></h2><p>Measure real browser-to-edge response times, track stability, and find the quickest probe endpoint from your connection.</p>
+          <div class="session-actions"><button class="boost-button" id="boost-button"><span class="button-icon">▶</span><span id="boost-button-text">Start live check</span><span class="button-arrow">→</span></button><span class="session-caption"><span class="tiny-shield">◈</span> Safe, read-only network measurements</span></div>
+        </div>
+        <div class="session-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-core"><span class="art-bolt">ϟ</span></div><div class="art-node node-top"></div><div class="art-node node-right"></div><div class="art-node node-bottom"></div><div class="art-node node-left"></div><div class="art-label label-top">LIVE PROBE</div><div class="art-label label-bottom">CONNECTION SIGNAL</div></div>
+        <div class="panel-glow"></div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Live connection metrics">
+        <article class="metric-card metric-primary"><div class="metric-head"><span>RESPONSE TIME</span><span class="metric-icon ping-icon">↗</span></div><div class="metric-value"><span id="ping-value">—</span><small>ms</small></div><div class="metric-foot"><span class="metric-indicator" id="ping-indicator">●</span><span id="ping-caption">Waiting for a probe</span><span class="metric-tag" id="ping-tag">HTTP PROBE</span></div><div class="metric-sparkline"><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path id="ping-spark" d="M0 24 L120 24"/></svg></div></article>
+        <article class="metric-card"><div class="metric-head"><span>HTTP VARIATION</span><span class="metric-icon">⌁</span></div><div class="metric-value"><span id="jitter-value">—</span><small>ms</small></div><div class="metric-foot"><span class="metric-indicator muted">●</span><span>Response-time variation</span></div><div class="metric-bar"><i id="jitter-bar"></i></div></article>
+        <article class="metric-card"><div class="metric-head"><span>PROBE FAILURES</span><span class="metric-icon">◇</span></div><div class="metric-value"><span id="loss-value">—</span><small>%</small></div><div class="metric-foot"><span class="metric-indicator muted">●</span><span id="loss-caption">Failed HTTP probes, not packet loss</span></div><div class="loss-dots" id="loss-dots" aria-hidden="true"></div></article>
+        <article class="metric-card"><div class="metric-head"><span>STABILITY</span><span class="metric-icon">◉</span></div><div class="metric-value stability-value"><span id="stability-value">—</span></div><div class="metric-foot"><span class="metric-indicator muted">●</span><span id="stability-caption">Building a baseline</span></div><div class="stability-track"><i id="stability-bar"></i></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="card chart-card" aria-labelledby="chart-title">
+          <div class="card-heading"><div><div class="section-overline">CONNECTION HISTORY</div><h3 id="chart-title">Live response time</h3></div><div class="chart-legend"><span><i class="legend-dot"></i> Measured</span><span class="chart-range">LAST 60 SECONDS</span></div></div>
+          <div class="chart-summary"><span class="chart-current" id="chart-current">—<small> ms</small></span><span class="chart-description">Current HTTP response time <span>·</span> not game-server ping</span></div>
+          <div class="chart-wrap"><div class="chart-y-labels"><span>200 ms</span><span>150 ms</span><span>100 ms</span><span>50 ms</span><span>0 ms</span></div><svg class="live-chart" id="live-chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Chart of measured HTTP response times"><defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9a6cff" stop-opacity=".26"/><stop offset="100%" stop-color="#9a6cff" stop-opacity="0"/></linearGradient></defs><path class="chart-area" id="chart-area" d=""/><path class="chart-line" id="chart-line" d=""/><circle class="chart-point" id="chart-point" cx="0" cy="0" r="4"/></svg></div>
+          <div class="chart-x-labels"><span>60s ago</span><span>45s</span><span>30s</span><span>15s</span><span>Now</span></div>
+          <div class="chart-disclaimer"><span>ⓘ</span> Browser-to-edge HTTP timing includes server response and is not a direct measurement of in-game latency.</div>
+        </section>
+
+        <section class="card route-card" id="routes" aria-labelledby="routes-title">
+          <div class="card-heading"><div><div class="section-overline">SMART ROUTE ANALYSIS</div><h3 id="routes-title">Probe endpoints</h3></div><button class="icon-button" id="scan-routes" aria-label="Measure all endpoints" title="Measure all endpoints">⟳</button></div>
+          <p class="card-intro">Compare real response times to public edge endpoints. These are not game-server routes.</p>
+          <div class="route-list" id="route-list" aria-live="polite"></div>
+          <div class="route-recommendation" id="route-recommendation"><span class="recommendation-icon">✦</span><span id="recommendation-text">Run a check to find the fastest responding endpoint.</span></div>
+          <button class="text-button" id="scan-routes-text">Measure all endpoints <span>→</span></button>
+        </section>
+      </div>
+
+      <section class="card game-card" id="library" aria-labelledby="games-title">
+        <div class="card-heading game-heading"><div><div class="section-overline">YOUR PLAYLIST</div><h3 id="games-title">Game profiles</h3><p class="card-intro">Choose a game and region to save your monitoring context.</p></div><span class="profile-count"><span id="profile-count">06</span> GAMES READY</span></div>
+        <div class="game-selector-wrap"><div class="game-selector" id="game-selector" role="listbox" aria-label="Select a game"></div><div class="game-region"><label for="region-select">PREFERRED REGION</label><div class="select-wrap"><select id="region-select" aria-label="Preferred game region"><option>Auto</option><option>North America</option><option>South America</option><option>Europe</option><option>Asia</option><option>Oceania</option><option>Middle East</option></select><span>⌄</span></div></div></div>
+        <div class="selected-profile" id="selected-profile"><span class="profile-symbol">⌖</span><span id="profile-text">Select a game to set up a monitoring profile.</span><span class="profile-saved" id="profile-saved">LOCAL PROFILE</span></div>
+        <div class="profile-note"><span>ⓘ</span> Game and region selections organize your profile only. PingBoost does not connect to game servers or change your network route.</div>
+      </section>
+
+      <footer class="app-footer"><span>PingBoost <span class="footer-dot">·</span> Network clarity for every queue.</span><span>Measurements are estimates of browser-to-endpoint HTTP timing, not game ping. No routing changes are made.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
